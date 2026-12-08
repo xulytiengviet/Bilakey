@@ -119,8 +119,6 @@ jobs:
           }
           $assets = @(Get-ChildItem dist -File | ForEach-Object FullName)
           if ($assets.Count -lt 5) { throw "Release assets missing" }
-          gh release create v0.0.1 $assets 
-            -R $env:GITHUB_REPOSITORY --target $env:GITHUB_SHA 
-            --title "BilaKey 0.0.1 — Windows x64/ARM64" 
-            --notes "Native Windows C++ preview for mixed English, Vietnamese Telex and CVNSS4.0 typing. Windows CI and regression tests must pass. Unsigned preview; Windows SmartScreen may warn. 99.8% accuracy is not measured. Physical PC testing still required. GPL-3.0; credits Vikey/OpenKey."
+          $releaseArgs = @('release', 'create', 'v0.0.1') + $assets + @('-R', $env:GITHUB_REPOSITORY, '--target', $env:GITHUB_SHA, '--title', 'BilaKey 0.0.1 — Windows x64/ARM64', '--notes', 'Native Windows C++ preview for mixed English, Vietnamese Telex and CVNSS4.0 typing. Windows CI and regression tests must pass. Unsigned preview; Windows SmartScreen may warn. 99.8% accuracy is not measured. Physical PC testing still required. GPL-3.0; credits Vikey/OpenKey.')
+          & gh @releaseArgs
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
